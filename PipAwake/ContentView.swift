@@ -6,22 +6,28 @@ struct ContentView: View {
     let displayLayer: AVSampleBufferDisplayLayer
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                SampleBufferLayerView(displayLayer: displayLayer)
-                    .aspectRatio(session.shownStyle.aspectRatio, contentMode: .fit)
-                    .clipShape(FrameShape())
-                    .frame(maxHeight: 160)
-                toggleButton
-                if let notice {
-                    Text(notice)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 24) {
+                    SampleBufferLayerView(displayLayer: displayLayer)
+                        .aspectRatio(session.shownStyle.aspectRatio, contentMode: .fit)
+                        .clipShape(FrameShape())
+                        .frame(maxHeight: 160)
+                    toggleButton
+                    if let notice {
+                        Text(notice)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    instructions
                 }
-                instructions
+                .padding()
+                // 余った高さを映像の枠に渡さない
+                .fixedSize(horizontal: false, vertical: true)
+                // 画面に収まるときは上下中央に置き、収まらないときはスクロールさせる
+                .frame(maxWidth: .infinity, minHeight: proxy.size.height)
             }
-            .padding()
         }
     }
 
