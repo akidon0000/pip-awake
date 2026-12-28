@@ -1,14 +1,14 @@
+import AVFoundation
 import SwiftUI
 
 struct RootView: View {
     let settings: AppSettings
-    let feeder: ClockSampleBufferFeeder
-    let pip: PiPController
-    let audio: AudioSessionController
+    let session: AwakeSession
+    let displayLayer: AVSampleBufferDisplayLayer
 
     var body: some View {
         TabView {
-            ContentView(settings: settings, feeder: feeder, pip: pip, audio: audio)
+            ContentView(session: session, displayLayer: displayLayer)
                 .tabItem {
                     Label("表示", systemImage: "timer")
                 }

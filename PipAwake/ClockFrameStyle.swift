@@ -7,6 +7,8 @@ struct ClockFrameStyle: Equatable {
     var width: Int
     var height: Int
 
+    var aspectRatio: CGFloat { CGFloat(width) / CGFloat(height) }
+
     /// 左右の余白。細い映像では余白を詰めて、文字の場所を残す
     var horizontalPadding: CGFloat {
         min(24, CGFloat(width) * 0.1)

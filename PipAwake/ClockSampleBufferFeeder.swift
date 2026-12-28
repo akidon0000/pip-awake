@@ -2,7 +2,7 @@ import AVFoundation
 
 @MainActor
 protocol FrameFeeding: AnyObject {
-    func start(startedAt: Date)
+    func start(style: ClockFrameStyle, startedAt: Date)
     func pause()
     func resume()
     func stop()
@@ -11,14 +11,13 @@ protocol FrameFeeding: AnyObject {
 @MainActor
 final class ClockSampleBufferFeeder: FrameFeeding {
     let displayLayer = AVSampleBufferDisplayLayer()
-    /// 次の start から使う映像の大きさ
-    var style = ClockFrameStyle.standard
 
     private let renderer = ClockFrameRenderer()
     private let timebase: CMTimebase
+    /// 供給中だけ持つ
     private var timer: Timer?
+    private var style = ClockFrameStyle.standard
     private var startedAt = Date()
-    private var isRunning = false
 
     init() {
         do {
@@ -31,14 +30,14 @@ final class ClockSampleBufferFeeder: FrameFeeding {
         displayLayer.preventsDisplaySleepDuringVideoPlayback = false
     }
 
-    func start(startedAt: Date) {
+    func start(style: ClockFrameStyle, startedAt: Date) {
+        self.style = style
         self.startedAt = startedAt
         try? timebase.setTime(.zero)
         play()
     }
 
     func pause() {
-        isRunning = false
         invalidateTimer()
         try? timebase.setRate(0)
         displayLayer.preventsDisplaySleepDuringVideoPlayback = false
@@ -55,7 +54,6 @@ final class ClockSampleBufferFeeder: FrameFeeding {
     }
 
     private func play() {
-        isRunning = true
         try? timebase.setRate(1)
         displayLayer.preventsDisplaySleepDuringVideoPlayback = true
         enqueueFrame()
@@ -75,15 +73,11 @@ final class ClockSampleBufferFeeder: FrameFeeding {
     }
 
     private func enqueueFrame() {
-        let now = Date()
-        guard isRunning else {
-            return
-        }
         let output = displayLayer.sampleBufferRenderer
         if output.status == .failed || output.requiresFlushToResumeDecoding {
             output.flush()
         }
-        let frame = ClockFrame(elapsed: now.timeIntervalSince(startedAt))
+        let frame = ClockFrame(elapsed: Date().timeIntervalSince(startedAt))
         let time = timebase.time
         guard
             let pixelBuffer = renderer.render(frame, style: style),

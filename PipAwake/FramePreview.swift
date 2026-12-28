@@ -16,7 +16,7 @@ struct FramePreview: View {
                 )
                 .clipShape(.rect(cornerRadius: 12))
         }
-        .aspectRatio(CGFloat(style.width) / CGFloat(style.height), contentMode: .fit)
+        .aspectRatio(style.aspectRatio, contentMode: .fit)
         .frame(maxWidth: .infinity, maxHeight: 200)
     }
 }

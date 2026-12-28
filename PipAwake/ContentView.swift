@@ -2,57 +2,46 @@ import AVFoundation
 import SwiftUI
 
 struct ContentView: View {
-    let settings: AppSettings
-    let feeder: ClockSampleBufferFeeder
-    let pip: PiPController
-    let audio: AudioSessionController
-    @State private var isRunning = false
-    /// 開始したときの設定。実行中は設定タブの変更を反映せず、この大きさで表示する
-    @State private var runningStyle = ClockFrameStyle.standard
+    let session: AwakeSession
+    let displayLayer: AVSampleBufferDisplayLayer
 
     var body: some View {
         VStack(spacing: 24) {
-            SampleBufferLayerView(displayLayer: feeder.displayLayer)
-                .aspectRatio(aspectRatio, contentMode: .fit)
+            SampleBufferLayerView(displayLayer: displayLayer)
+                .aspectRatio(session.shownStyle.aspectRatio, contentMode: .fit)
                 .clipShape(.rect(cornerRadius: 12))
-            Button(isRunning ? "停止" : "開始") {
-                if isRunning {
-                    stop()
+            Button(session.isActive ? "停止" : "開始") {
+                if session.isActive {
+                    session.stop()
                 } else {
-                    start()
+                    session.start()
                 }
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
+            .disabled(!session.isSupported)
+            if let notice {
+                Text(notice)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
         }
         .padding()
     }
 
-    private var shownStyle: ClockFrameStyle {
-        isRunning ? runningStyle : settings.frameStyle
-    }
-
-    private var aspectRatio: CGFloat {
-        CGFloat(shownStyle.width) / CGFloat(shownStyle.height)
-    }
-
-    private func start() {
-        do {
-            try audio.activate()
-        } catch {
-            return
+    /// 点けたままにできていないときだけ、理由を出す
+    private var notice: String? {
+        guard session.isSupported else {
+            return "この端末では PiP を使えません"
         }
-        runningStyle = settings.frameStyle
-        feeder.style = runningStyle
-        feeder.start(startedAt: Date())
-        pip.start()
-        isRunning = true
-    }
-
-    private func stop() {
-        pip.stop()
-        feeder.stop()
-        audio.deactivate()
-        isRunning = false
+        switch session.state {
+        case .idle, .starting, .running:
+            return nil
+        case .paused:
+            return "一時停止中。この間は画面が消えます"
+        case .failed(let reason):
+            return "開始できませんでした: \(reason)"
+        }
     }
 }

@@ -13,6 +13,7 @@
 		2F0703F459B30693C825F607 /* ClockFrameRendererTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35C173631910B31F9BF746B8 /* ClockFrameRendererTests.swift */; };
 		2FC15E12BAF21F0595E3AB8F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EC16EF242EC5327CF17DDF9 /* SettingsView.swift */; };
 		44E2E81890FBD2ACEB6F6E9B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8BB63AA08209DB6362061DB0 /* Assets.xcassets */; };
+		465FA6605418A61489887C13 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 074F192CEC503D1A3117D381 /* PrivacyInfo.xcprivacy */; };
 		4B851B4AD9E77D11630F4BAA /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB2B5C5566D6034E783AEFB2 /* ContentView.swift */; };
 		4C36DF34F25A8E745F9A80FC /* PiPController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E5907F47C96C4AD4010DB31 /* PiPController.swift */; };
 		4EB42D972BD0D6E038F6D12C /* PipAwakeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EC0D0C7C3651230FB581D3D /* PipAwakeApp.swift */; };
@@ -21,9 +22,11 @@
 		8A04D3D704E4BBEF5E05CFF7 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC6ED0595A5173739F05779 /* AppSettings.swift */; };
 		8B022B47C5CB5A655F73089F /* ClockFrameStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFC957DD501AEE76F68911C /* ClockFrameStyle.swift */; };
 		A37F9A888BCCC8FFE94AB6F6 /* ClockFrameStyleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0350787579D229FE5AE7CB8 /* ClockFrameStyleTests.swift */; };
+		ABF2773B143A1749ECBEB462 /* AwakeSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7F2C68DD2981167212DC56 /* AwakeSessionTests.swift */; };
 		B00893A69A5DC157079CAA60 /* SampleBufferFactoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B33259623457736D3162EA /* SampleBufferFactoryTests.swift */; };
 		C3CB36AA110BC7DEC0968C6E /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220ED6924DB7D2B3DF030C98 /* AudioSessionController.swift */; };
 		C5247AC26B4BC0C492C5DF35 /* ClockFrameRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EA4F4769D0117C76A5DA2F /* ClockFrameRenderer.swift */; };
+		C568189735796247E4DA9EDB /* AwakeSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7704B0AAA1A9FD836B1F8D11 /* AwakeSession.swift */; };
 		C641E88460A04E9529E8415F /* ClockFrameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD32BE561240D2B3804F454D /* ClockFrameView.swift */; };
 		D02AEDF3011BFAA0183C09D8 /* SampleBufferLayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D754774F2D67C572CA0A96 /* SampleBufferLayerView.swift */; };
 		D0630BEEDADB2B5F430DBE56 /* SampleBufferFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7009801003027307701B3EFF /* SampleBufferFactory.swift */; };
@@ -43,6 +46,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		074F192CEC503D1A3117D381 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		15EA4F4769D0117C76A5DA2F /* ClockFrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFrameRenderer.swift; sourceTree = "<group>"; };
 		188C221ABA43CCDCA4563B13 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		1EC6ED0595A5173739F05779 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -51,6 +55,7 @@
 		3EC16EF242EC5327CF17DDF9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		5EC0D0C7C3651230FB581D3D /* PipAwakeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipAwakeApp.swift; sourceTree = "<group>"; };
 		7009801003027307701B3EFF /* SampleBufferFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleBufferFactory.swift; sourceTree = "<group>"; };
+		7704B0AAA1A9FD836B1F8D11 /* AwakeSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeSession.swift; sourceTree = "<group>"; };
 		791CC144DFC5BC7FB3FC8EDA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7C2D2B4D8AA8957EF580C98D /* FramePreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FramePreview.swift; sourceTree = "<group>"; };
 		7E6972126ED59AD70124B7CE /* ElapsedFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElapsedFormatter.swift; sourceTree = "<group>"; };
@@ -68,6 +73,7 @@
 		BD32BE561240D2B3804F454D /* ClockFrameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFrameView.swift; sourceTree = "<group>"; };
 		D7FC9DE63437DDE146F96099 /* PipAwakeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PipAwakeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB2B5C5566D6034E783AEFB2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		DC7F2C68DD2981167212DC56 /* AwakeSessionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeSessionTests.swift; sourceTree = "<group>"; };
 		ECF90C63BCC32FC35E30E9B5 /* PipAwake.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PipAwake.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -76,6 +82,7 @@
 			isa = PBXGroup;
 			children = (
 				8FAD1EFCC968639709B53367 /* AppSettingsTests.swift */,
+				DC7F2C68DD2981167212DC56 /* AwakeSessionTests.swift */,
 				35C173631910B31F9BF746B8 /* ClockFrameRendererTests.swift */,
 				A0350787579D229FE5AE7CB8 /* ClockFrameStyleTests.swift */,
 				B0DE7F38A1A277DD62B2DBD4 /* ClockSampleBufferFeederTests.swift */,
@@ -91,6 +98,7 @@
 				1EC6ED0595A5173739F05779 /* AppSettings.swift */,
 				8BB63AA08209DB6362061DB0 /* Assets.xcassets */,
 				220ED6924DB7D2B3DF030C98 /* AudioSessionController.swift */,
+				7704B0AAA1A9FD836B1F8D11 /* AwakeSession.swift */,
 				15EA4F4769D0117C76A5DA2F /* ClockFrameRenderer.swift */,
 				8BFC957DD501AEE76F68911C /* ClockFrameStyle.swift */,
 				BD32BE561240D2B3804F454D /* ClockFrameView.swift */,
@@ -101,6 +109,7 @@
 				791CC144DFC5BC7FB3FC8EDA /* Info.plist */,
 				5EC0D0C7C3651230FB581D3D /* PipAwakeApp.swift */,
 				9E5907F47C96C4AD4010DB31 /* PiPController.swift */,
+				074F192CEC503D1A3117D381 /* PrivacyInfo.xcprivacy */,
 				188C221ABA43CCDCA4563B13 /* RootView.swift */,
 				7009801003027307701B3EFF /* SampleBufferFactory.swift */,
 				B7D754774F2D67C572CA0A96 /* SampleBufferLayerView.swift */,
@@ -174,7 +183,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					726D82A9E7966DD2BA11005C = {
 						DevelopmentTeam = XSC9AJPSP3;
@@ -212,6 +221,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				44E2E81890FBD2ACEB6F6E9B /* Assets.xcassets in Resources */,
+				465FA6605418A61489887C13 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -223,6 +233,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0D6719E4D994A6B8E1AAF0BB /* AppSettingsTests.swift in Sources */,
+				ABF2773B143A1749ECBEB462 /* AwakeSessionTests.swift in Sources */,
 				2F0703F459B30693C825F607 /* ClockFrameRendererTests.swift in Sources */,
 				A37F9A888BCCC8FFE94AB6F6 /* ClockFrameStyleTests.swift in Sources */,
 				2DF4043356AA999D199B35A8 /* ClockSampleBufferFeederTests.swift in Sources */,
@@ -237,6 +248,7 @@
 			files = (
 				8A04D3D704E4BBEF5E05CFF7 /* AppSettings.swift in Sources */,
 				C3CB36AA110BC7DEC0968C6E /* AudioSessionController.swift in Sources */,
+				C568189735796247E4DA9EDB /* AwakeSession.swift in Sources */,
 				C5247AC26B4BC0C492C5DF35 /* ClockFrameRenderer.swift in Sources */,
 				8B022B47C5CB5A655F73089F /* ClockFrameStyle.swift in Sources */,
 				C641E88460A04E9529E8415F /* ClockFrameView.swift in Sources */,

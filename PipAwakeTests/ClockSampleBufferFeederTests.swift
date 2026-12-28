@@ -10,7 +10,7 @@ struct ClockSampleBufferFeederTests {
         let feeder = ClockSampleBufferFeeder()
         #expect(!feeder.displayLayer.preventsDisplaySleepDuringVideoPlayback)
 
-        feeder.start(startedAt: Date())
+        feeder.start(style: .standard, startedAt: Date())
         #expect(feeder.displayLayer.preventsDisplaySleepDuringVideoPlayback)
 
         feeder.pause()
