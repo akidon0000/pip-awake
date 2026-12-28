@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 @main
@@ -12,9 +13,18 @@ struct PipAwakeApp: App {
         session = AwakeSession(
             settings: settings,
             feeder: feeder,
-            pip: PiPController(displayLayer: feeder.displayLayer),
+            pip: Self.makePiP(displayLayer: feeder.displayLayer),
             audio: AudioSessionController()
         )
+    }
+
+    private static func makePiP(displayLayer: AVSampleBufferDisplayLayer) -> any PiPControlling {
+        #if DEBUG
+            if ScreenshotMode.current != nil {
+                return ScreenshotPiP()
+            }
+        #endif
+        return PiPController(displayLayer: displayLayer)
     }
 
     var body: some Scene {

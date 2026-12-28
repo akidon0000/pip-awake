@@ -34,6 +34,7 @@
 		D3225CD15F57DF8E6376D94E /* ElapsedFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E6972126ED59AD70124B7CE /* ElapsedFormatter.swift */; };
 		E2BD4E1391D4583CA70F0C54 /* ElapsedFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D556FBA0AF1E0B9EDB94BBC /* ElapsedFormatterTests.swift */; };
 		E79BE79B312F5F31A57E4D95 /* SizeTemplate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452A0C0B75BC14BAF435D0BC /* SizeTemplate.swift */; };
+		EE2E73401721047C08868102 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2F30081274F4F5479CFF48E /* ScreenshotMode.swift */; };
 		FC9D8ACD32FA781B257E9203 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 188C221ABA43CCDCA4563B13 /* RootView.swift */; };
 /* End PBXBuildFile section */
 
@@ -70,6 +71,7 @@
 		9D556FBA0AF1E0B9EDB94BBC /* ElapsedFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElapsedFormatterTests.swift; sourceTree = "<group>"; };
 		9E5907F47C96C4AD4010DB31 /* PiPController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiPController.swift; sourceTree = "<group>"; };
 		A0350787579D229FE5AE7CB8 /* ClockFrameStyleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFrameStyleTests.swift; sourceTree = "<group>"; };
+		A2F30081274F4F5479CFF48E /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotMode.swift; sourceTree = "<group>"; };
 		B0DE7F38A1A277DD62B2DBD4 /* ClockSampleBufferFeederTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockSampleBufferFeederTests.swift; sourceTree = "<group>"; };
 		B3B33259623457736D3162EA /* SampleBufferFactoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleBufferFactoryTests.swift; sourceTree = "<group>"; };
 		B535E84CD3757BF63707C486 /* SampleBufferPlaybackDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleBufferPlaybackDelegate.swift; sourceTree = "<group>"; };
@@ -119,6 +121,7 @@
 				7009801003027307701B3EFF /* SampleBufferFactory.swift */,
 				B7D754774F2D67C572CA0A96 /* SampleBufferLayerView.swift */,
 				B535E84CD3757BF63707C486 /* SampleBufferPlaybackDelegate.swift */,
+				A2F30081274F4F5479CFF48E /* ScreenshotMode.swift */,
 				3EC16EF242EC5327CF17DDF9 /* SettingsView.swift */,
 				452A0C0B75BC14BAF435D0BC /* SizeTemplate.swift */,
 			);
@@ -269,6 +272,7 @@
 				D0630BEEDADB2B5F430DBE56 /* SampleBufferFactory.swift in Sources */,
 				D02AEDF3011BFAA0183C09D8 /* SampleBufferLayerView.swift in Sources */,
 				531BD69A8291059BD0488444 /* SampleBufferPlaybackDelegate.swift in Sources */,
+				EE2E73401721047C08868102 /* ScreenshotMode.swift in Sources */,
 				2FC15E12BAF21F0595E3AB8F /* SettingsView.swift in Sources */,
 				E79BE79B312F5F31A57E4D95 /* SizeTemplate.swift in Sources */,
 			);

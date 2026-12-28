@@ -89,7 +89,8 @@ scripts/testflight.sh <APP_ID>   # APP_ID は asc apps list で確認する
 |---|---|
 | `PipAwake/` | iOS アプリのソース |
 | `PipAwakeTests/` | 単体テスト |
-| `scripts/` | TestFlight への配信 |
+| `scripts/` | TestFlight への配信、ストア素材の撮影と反映 |
+| `AppStore/` | ストアの説明文とスクリーンショット（[手順](AppStore/README.md)） |
 | `Web/` | 公開サイト（[Swift Ignite](https://github.com/twostraws/Ignite)） |
 | `docs/` | 設計 spec と実装計画 |
 | `project.yml` | XcodeGen の定義。`PipAwake.xcodeproj` はここから生成する |

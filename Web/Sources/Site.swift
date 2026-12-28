@@ -7,6 +7,10 @@ struct PipAwakeSite: Site {
     var url = URL(string: "https://akidon0000.github.io/pip-awake/")!
     var homePage = HomePage()
     var layout = MainLayout()
+
+    var staticPages: [any StaticPage] {
+        PrivacyPage()
+    }
 }
 
 @main

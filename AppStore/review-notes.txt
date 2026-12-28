@@ -1,0 +1,11 @@
+PiP Awake plays a video of an elapsed-time clock in Picture in Picture, so that the user can keep seeing it, and keep the display on, while using other apps.
+
+How to test (iPhone):
+1. Open the app and tap the blue button "開始" (Start).
+2. A Picture in Picture window showing the elapsed time appears. Go to the Home Screen or another app; the window stays and keeps counting.
+3. Close the window with its X button, or tap "停止" (Stop) in the app. The session ends and Auto-Lock works as usual.
+4. The "設定" (Settings) tab changes the shape of the window.
+
+Background mode "audio": it is required for Picture in Picture video playback. The clock is rendered as video frames with AVSampleBufferDisplayLayer. The video has no sound, and the app plays only while the user has started it.
+
+The app does not change the Auto-Lock setting. It has no account, no ads, no in-app purchases, no network access, and collects no data.
