@@ -10,6 +10,7 @@
 | `screenshots/raw/` | シミュレータで撮ったままの画面 |
 | `screenshots/ja/` | 見出しを付けた、ストアに載せる画像（1284×2778） |
 | `make_screenshots.swift` | 見出しの文言と、画像の組み立て |
+| `privacy.json` | プライバシーの回答（データを集めない）。`asc web privacy apply` と `publish` で反映する |
 | `review-notes.txt` | 審査担当者へのメモ |
 
 ```bash
