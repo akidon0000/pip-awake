@@ -8,10 +8,9 @@ struct ContentView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                introduction
                 SampleBufferLayerView(displayLayer: displayLayer)
                     .aspectRatio(session.shownStyle.aspectRatio, contentMode: .fit)
-                    .clipShape(.rect(cornerRadius: 12))
+                    .clipShape(FrameShape())
                     .frame(maxHeight: 160)
                 toggleButton
                 if let notice {
@@ -24,17 +23,6 @@ struct ContentView: View {
             }
             .padding()
         }
-    }
-
-    private var introduction: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("画面を点けたままにする")
-                .font(.title2.bold())
-                .accessibilityAddTraits(.isHeader)
-            Text("小さな時計の映像を流し続けて、iPhone の画面が自動で消えないようにします。ほかのアプリを使っている間も続きます。")
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var toggleButton: some View {

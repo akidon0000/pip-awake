@@ -14,7 +14,7 @@ struct FramePreview: View {
                     width: proxy.size.width, height: CGFloat(style.height) * scale,
                     alignment: .topLeading
                 )
-                .clipShape(.rect(cornerRadius: 12))
+                .clipShape(FrameShape())
         }
         .aspectRatio(style.aspectRatio, contentMode: .fit)
         .frame(maxWidth: .infinity, maxHeight: 200)

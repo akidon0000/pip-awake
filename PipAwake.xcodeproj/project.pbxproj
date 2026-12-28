@@ -23,6 +23,7 @@
 		8B022B47C5CB5A655F73089F /* ClockFrameStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BFC957DD501AEE76F68911C /* ClockFrameStyle.swift */; };
 		A37F9A888BCCC8FFE94AB6F6 /* ClockFrameStyleTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0350787579D229FE5AE7CB8 /* ClockFrameStyleTests.swift */; };
 		ABF2773B143A1749ECBEB462 /* AwakeSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC7F2C68DD2981167212DC56 /* AwakeSessionTests.swift */; };
+		AD8A901BE24D793BD0F1B777 /* FrameShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AABCFA943AC168902F3A488 /* FrameShape.swift */; };
 		B00893A69A5DC157079CAA60 /* SampleBufferFactoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B33259623457736D3162EA /* SampleBufferFactoryTests.swift */; };
 		C3CB36AA110BC7DEC0968C6E /* AudioSessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220ED6924DB7D2B3DF030C98 /* AudioSessionController.swift */; };
 		C5247AC26B4BC0C492C5DF35 /* ClockFrameRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EA4F4769D0117C76A5DA2F /* ClockFrameRenderer.swift */; };
@@ -48,6 +49,7 @@
 
 /* Begin PBXFileReference section */
 		074F192CEC503D1A3117D381 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0AABCFA943AC168902F3A488 /* FrameShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameShape.swift; sourceTree = "<group>"; };
 		15EA4F4769D0117C76A5DA2F /* ClockFrameRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockFrameRenderer.swift; sourceTree = "<group>"; };
 		188C221ABA43CCDCA4563B13 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		1EC6ED0595A5173739F05779 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
@@ -108,6 +110,7 @@
 				DB2B5C5566D6034E783AEFB2 /* ContentView.swift */,
 				7E6972126ED59AD70124B7CE /* ElapsedFormatter.swift */,
 				7C2D2B4D8AA8957EF580C98D /* FramePreview.swift */,
+				0AABCFA943AC168902F3A488 /* FrameShape.swift */,
 				791CC144DFC5BC7FB3FC8EDA /* Info.plist */,
 				5EC0D0C7C3651230FB581D3D /* PipAwakeApp.swift */,
 				9E5907F47C96C4AD4010DB31 /* PiPController.swift */,
@@ -259,6 +262,7 @@
 				4B851B4AD9E77D11630F4BAA /* ContentView.swift in Sources */,
 				D3225CD15F57DF8E6376D94E /* ElapsedFormatter.swift in Sources */,
 				15588DFAA3507A0A97266CB6 /* FramePreview.swift in Sources */,
+				AD8A901BE24D793BD0F1B777 /* FrameShape.swift in Sources */,
 				4C36DF34F25A8E745F9A80FC /* PiPController.swift in Sources */,
 				4EB42D972BD0D6E038F6D12C /* PipAwakeApp.swift in Sources */,
 				FC9D8ACD32FA781B257E9203 /* RootView.swift in Sources */,
