@@ -1,6 +1,6 @@
 # PiP Awake
 
-iPhone の画面を点けたままにするための iOS アプリです。PiP（ピクチャ・イン・ピクチャ）で、経過時間と給電状況を映した映像を再生し続けます。
+iPhone の画面を点けたままにするための iOS アプリです。PiP（ピクチャ・イン・ピクチャ）で、経過時間を映した映像を再生し続けます。
 
 公開サイト: https://akidon0000.github.io/pip-awake/
 
@@ -24,6 +24,7 @@ iOS は動画を再生している間、画面を消しません。このアプ�
 - 「表示」タブの「開始」で PiP を開始し、「停止」で止めます。
 - 「設定」タブで映像の高さ（px）と横幅の比率（横幅 ÷ 高さ）を、スライダーで変えられます。横幅は高さと比率から決まります。PiP 窓の形は比率で決まります。値は保存され、次に起動したときも同じ値になります。
 - 設定の変更は、次に「開始」したときから反映されます。
+- PiP を × で閉じると止まります。PiP で一時停止している間は、画面が消えます。
 
 ## 状態
 
@@ -32,7 +33,7 @@ iOS は動画を再生している間、画面を消しません。このアプ�
 
 ## インストール
 
-このアプリは ipa では配布していません。Xcode でソースからビルドして、自分の iPhone に直接入れます。
+作者は TestFlight で配信しています（招待した人のみ）。ほかの人は、Xcode でソースからビルドして、自分の iPhone に直接入れます。
 
 必要なもの
 
@@ -71,12 +72,23 @@ xcodebuild test -project PipAwake.xcodeproj -scheme PipAwake \
   -destination 'platform=iOS Simulator,name=<シミュレータ名>'
 ```
 
+### TestFlight へ上げる
+
+[asc](https://asccli.sh/) と XcodeGen を使います。アーカイブからアップロードまで行い、ビルド番号は自動で決まります。
+
+```bash
+scripts/testflight.sh <APP_ID>   # APP_ID は asc apps list で確認する
+```
+
+バージョンを上げるときは、`project.yml` の `MARKETING_VERSION` を変えます。
+
 ## リポジトリ構成（モノレポ）
 
 | パス | 内容 |
 |---|---|
 | `PipAwake/` | iOS アプリのソース |
 | `PipAwakeTests/` | 単体テスト |
+| `scripts/` | TestFlight への配信 |
 | `Web/` | 公開サイト（[Swift Ignite](https://github.com/twostraws/Ignite)） |
 | `docs/` | 設計 spec と実装計画 |
 | `project.yml` | XcodeGen の定義。`PipAwake.xcodeproj` はここから生成する |
