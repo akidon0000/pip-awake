@@ -2,7 +2,7 @@ import CoreGraphics
 
 /// 映像の見た目の設定。横幅と高さの比率が PiP 窓の形になる（ピクセル単位）
 struct ClockFrameStyle: Equatable {
-    static let standard = ClockFrameStyle(width: 640, height: 50)
+    static let standard = SizeTemplate.bar.style
 
     var width: Int
     var height: Int

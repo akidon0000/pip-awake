@@ -8,9 +8,6 @@ final class AppSettings {
     static let heightRange = 30...150
     /// 横幅 ÷ 高さ。1（正方形）から 16（横長）まで
     static let ratioRange = 1.0...16.0
-    static let defaultRatio =
-        Double(ClockFrameStyle.standard.width)
-        / Double(ClockFrameStyle.standard.height)
 
     var frameHeight: Int {
         didSet { defaults.set(frameHeight, forKey: Key.frameHeight) }
@@ -30,7 +27,8 @@ final class AppSettings {
             to: Self.heightRange
         )
         frameRatio = Self.clamp(
-            defaults.object(forKey: Key.frameRatio) as? Double ?? Self.defaultRatio,
+            defaults.object(forKey: Key.frameRatio) as? Double
+                ?? Double(ClockFrameStyle.standard.aspectRatio),
             to: Self.ratioRange
         )
     }
@@ -44,9 +42,14 @@ final class AppSettings {
         ClockFrameStyle(width: frameWidth, height: frameHeight)
     }
 
-    func resetSize() {
-        frameHeight = ClockFrameStyle.standard.height
-        frameRatio = Self.defaultRatio
+    /// いまの大きさと一致するひな形。スライダーで変えた大きさなら nil
+    var selectedTemplate: SizeTemplate? {
+        SizeTemplate.allCases.first { $0.style == frameStyle }
+    }
+
+    func apply(_ template: SizeTemplate) {
+        frameHeight = template.style.height
+        frameRatio = Double(template.style.aspectRatio)
     }
 
     private static func clamp<T: Comparable>(_ value: T, to range: ClosedRange<T>) -> T {

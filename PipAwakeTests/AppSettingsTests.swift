@@ -44,14 +44,25 @@ struct AppSettingsTests {
     }
 
     @Test
-    func resetSizeRestoresStandardSize() throws {
-        let settings = AppSettings(defaults: try makeDefaults())
-        settings.frameHeight = 120
-        settings.frameRatio = 3
+    func barIsSelectedByDefault() throws {
+        #expect(AppSettings(defaults: try makeDefaults()).selectedTemplate == .bar)
+    }
 
-        settings.resetSize()
-        #expect(settings.frameHeight == ClockFrameStyle.standard.height)
-        #expect(settings.frameWidth == ClockFrameStyle.standard.width)
+    @Test(arguments: SizeTemplate.allCases)
+    func appliedTemplateIsRestoredOnNextLaunch(template: SizeTemplate) throws {
+        let defaults = try makeDefaults()
+        let first = AppSettings(defaults: defaults)
+        first.apply(template)
+        #expect(first.frameStyle == template.style)
+
+        #expect(AppSettings(defaults: defaults).selectedTemplate == template)
+    }
+
+    @Test
+    func customSizeMatchesNoTemplate() throws {
+        let settings = AppSettings(defaults: try makeDefaults())
+        settings.frameHeight = 77
+        #expect(settings.selectedTemplate == nil)
     }
 
     @Test

@@ -13,7 +13,7 @@ struct ClockFrameRendererTests {
         let rendered = ClockFrameRenderer().render(frame, style: .standard)
         let buffer = try #require(rendered)
         #expect(CVPixelBufferGetWidth(buffer) == 640)
-        #expect(CVPixelBufferGetHeight(buffer) == 50)
+        #expect(CVPixelBufferGetHeight(buffer) == 40)
         #expect(CVPixelBufferGetPixelFormatType(buffer) == kCVPixelFormatType_32BGRA)
     }
 

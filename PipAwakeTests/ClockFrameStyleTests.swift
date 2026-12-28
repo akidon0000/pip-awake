@@ -5,7 +5,7 @@ import Testing
 struct ClockFrameStyleTests {
     @Test
     func keepsFullSizeWhenTextFitsWidth() {
-        #expect(ClockFrameStyle.standard.elapsedFontSize == 50 * 0.68)
+        #expect(ClockFrameStyle.standard.elapsedFontSize == 40 * 0.68)
     }
 
     @Test
